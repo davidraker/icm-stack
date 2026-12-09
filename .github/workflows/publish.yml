@@ -1,0 +1,17 @@
+name: Publish to PyPI
+
+# Publishes the distribution to PyPI when a version tag is pushed. Tag format: v<version>
+# The version must match pyproject.toml. Publication uses PyPI trusted publishing: register this repository, this
+# workflow file and the "pypi" environment as a publisher of each project on pypi.org; no token is stored.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  publish:
+    uses: interoperability-control-modules/.github/.github/workflows/publish-python.yml@main
+    permissions:
+      contents: read
+      id-token: write
